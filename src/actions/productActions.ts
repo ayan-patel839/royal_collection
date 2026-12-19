@@ -42,12 +42,6 @@ export async function addProducts(prevState: any, formData: FormData) {
     revalidatePath("/");
     revalidatePath("/admin");
 
-    // Persist validated data to database
-    await Product.create(validatedData.data);
-
-    // Purge cache to reflect new data on UI
-    revalidatePath("/");
-    revalidatePath("/admin");
 
     return { success: true, message: "Product added successfully!" };
 
